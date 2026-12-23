@@ -22,17 +22,26 @@ A Lovelace card that draws your **ZHA** Zigbee network as a live bubble map, and
 - The card must be viewed by an **administrator** account, because ZHA shares its network data only with administrators. Other users see a short note instead of the map.
 - Zigbee2MQTT is not supported yet. Support is planned for a later version.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### HACS
+### Marketplace (Home Assistant 2026.11 and later)
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=kosla-dev&repository=zigbee-mesh-card&category=plugin)
+
+1. Click the badge above, or open **Settings → Marketplace → Add from link** and enter `kosla-dev/zigbee-mesh-card`.
+2. Open **Zigbee Mesh Card** and select **Install**, then reload the browser.
+
+### HACS (Home Assistant 2026.10 and older)
 
 1. HACS → ⋮ → **Custom repositories** → add `https://github.com/kosla-dev/zigbee-mesh-card` with the type **Dashboard**.
 2. Install **Zigbee Mesh Card** and reload the browser.
 
 ### Manual
 
-1. Copy `zigbee-mesh-card.js` to `/config/www/`.
-2. Go to Settings → Dashboards → ⋮ → **Resources** → add `/local/zigbee-mesh-card.js` as a JavaScript module.
+1. Copy `zigbee-mesh-card.js` from the latest release to `/config/www/`.
+2. Go to **Settings → Dashboards → ⋮ → Resources** and add `/local/zigbee-mesh-card.js` as a JavaScript module.
+<!-- ha-marketplace:exclude-end -->
 
 ## Usage
 
