@@ -1,0 +1,6 @@
+{
+  "name": "Zigbee Mesh Card",
+  "filename": "zigbee-mesh-card.js",
+  "render_readme": true,
+  "homeassistant": "2024.8.0"
+}
