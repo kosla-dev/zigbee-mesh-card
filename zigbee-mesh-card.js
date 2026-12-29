@@ -2,7 +2,7 @@
 // Coordinator in the centre, routers on an elliptical ring, end devices
 // clustered around the router they are joined to. Data comes from the
 // ZHA websocket command "zha/devices" (requires an administrator).
-const ZMC_VERSION = "1.0.0";
+const ZMC_VERSION = "1.0.2";
 console.info(`%c ZIGBEE-MESH-CARD %c ${ZMC_VERSION} `, "color:#fff;background:#29b6f6;font-weight:600", "color:#29b6f6;background:transparent");
 const ZMC_PALETTE = ["#29b6f6", "#ab47bc", "#66bb6a", "#ffa726", "#ec407a", "#26c6da", "#d4e157", "#7e57c2", "#ff7043", "#5c6bc0"];
 const ZMC_NS = "http://www.w3.org/2000/svg";
@@ -101,7 +101,7 @@ class ZigbeeMeshCard extends HTMLElement {
       <style>
         :host { --zmc-glow: 0.55; }
         :host { display: block; height: 100%; }
-        ha-card { height: ${c.height || "100%"}; min-height: ${c.height ? "0" : "420px"}; display: flex; flex-direction: column; overflow: hidden; position: relative;
+        ha-card { height: 100%; min-height: 420px; display: flex; flex-direction: column; overflow: hidden; position: relative;
           background: radial-gradient(ellipse at 50% 45%, rgba(41,182,246,0.10), transparent 60%), var(--ha-card-background, var(--card-background-color)); }
         .head { display: flex; align-items: center; gap: 10px; padding: 12px 16px 6px; flex-wrap: wrap; z-index: 1; }
         .title { font-size: 1.3em; font-weight: 600; flex: 1; letter-spacing: .2px; }
@@ -219,6 +219,13 @@ class ZigbeeMeshCard extends HTMLElement {
           <button class="zout" title="Zoom out" aria-label="Zoom out">−</button>
           <button class="zfit" title="Fit the whole network" aria-label="Fit" style="font-size:.9em">⤢</button></div>
       </ha-card>`;
+    // The height comes from free text, so it is set as a style property, never
+    // written into the HTML: the browser keeps only a valid CSS height.
+    if (c.height) {
+      const card = this.shadowRoot.querySelector("ha-card");
+      card.style.height = c.height;
+      card.style.minHeight = "0";
+    }
     this.shadowRoot.querySelector(".title").textContent = c.title;
     this.shadowRoot.querySelector(".refresh").addEventListener("click", () => this._scan());
     this._scanUi();
